@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  # PostgreSQL — only service managed by Docker in local dev
+  # Backend and frontend run natively (in their own venv / npm)
+  db:
+    image: postgres:16-alpine
+    container_name: networth_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: networthuser
+      POSTGRES_PASSWORD: networthpass
+      POSTGRES_DB: networthdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U networthuser -d networthdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

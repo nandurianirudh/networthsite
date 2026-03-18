@@ -1,0 +1,38 @@
+# Environment secrets — NEVER commit these
+.env
+.env.local
+.env.*.local
+
+# Python
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+backend/.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Docker volumes
+postgres_data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Uploaded files (stored in DB, not repo)
+backend/uploads/
+
+# Excel templates are committed (blank templates only)
+# backend/app/templates/*.xlsx ← keep these
